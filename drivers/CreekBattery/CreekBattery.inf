@@ -1,0 +1,59 @@
+;
+; CreekBattery.inf - battery for Redmi 15 4G (creek, SM6225): TI BQ28Z610 fuel gauge (read-only)
+; Root-enumerated KMDF battery miniclass (battc.sys).
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Battery
+ClassGuid   = {72631e54-78a4-11d0-bcf7-00aa00b7b32a}
+Provider    = %ProviderName%
+CatalogFile = CreekBattery.cat
+DriverVer   = ; set by stampinf
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+CreekBattery.sys = 1,,
+
+[Manufacturer]
+%ManufacturerName% = Standard,NT$ARCH$.10.0...16299
+
+[Standard.NT$ARCH$.10.0...16299]
+%DeviceDesc% = CreekBattery_Device, Root\CreekBattery
+
+[CreekBattery_Device.NT]
+CopyFiles = CreekBattery_CopyFiles
+Include   = battery.inf
+Needs     = Battery_Inst
+
+[CreekBattery_CopyFiles]
+CreekBattery.sys
+
+[CreekBattery_Device.NT.Services]
+AddService = CreekBattery, 0x00000002, CreekBattery_Service
+
+[CreekBattery_Service]
+DisplayName   = %ServiceName%
+ServiceType   = 1               ; SERVICE_KERNEL_DRIVER
+StartType     = 3               ; SERVICE_DEMAND_START
+ErrorControl  = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary = %13%\CreekBattery.sys
+
+[CreekBattery_Device.NT.Wdf]
+KmdfService = CreekBattery, CreekBattery_WdfSection
+
+[CreekBattery_WdfSection]
+KmdfLibraryVersion = $KMDFVERSION$
+
+[Strings]
+ProviderName     = "creek-woa"
+ManufacturerName = "creek-woa"
+DiskName         = "CreekBattery Installation Disk"
+DeviceDesc       = "Redmi 15 Battery (BQ28Z610)"
+ServiceName      = "CreekBattery"

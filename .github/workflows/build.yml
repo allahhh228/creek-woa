@@ -20,6 +20,8 @@ jobs:
         run: |
           msbuild drivers\CreekOtg\CreekOtg.vcxproj /p:Configuration=Release /p:Platform=ARM64 /p:ApiValidator_Enable=false /m /v:minimal
           if ($LASTEXITCODE) { throw "CreekOtg build failed" }
+          msbuild drivers\CreekBattery\CreekBattery.vcxproj /p:Configuration=Release /p:Platform=ARM64 /p:ApiValidator_Enable=false /m /v:minimal
+          if ($LASTEXITCODE) { throw "CreekBattery build failed" }
           msbuild drivers\CreekTouch\CreekTouch.vcxproj /p:Configuration=Release /p:Platform=ARM64 /p:ApiValidator_Enable=false /m /v:minimal
           if ($LASTEXITCODE) { throw "CreekTouch build failed" }
           msbuild drivers\CreekTouch\CreekTouch.vcxproj /p:Configuration=Release /p:Platform=ARM64 /p:ApiValidator_Enable=false /m /v:minimal
@@ -86,7 +88,7 @@ jobs:
           # Windows on the phone boots with its clock at 2022: keep the cert valid from 2015
           $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject "CN=topaz-woa test signing" -CertStoreLocation Cert:\CurrentUser\My -NotBefore (Get-Date "2015-01-01") -NotAfter (Get-Date "2045-01-01")
 
-          foreach ($name in @("CreekOtg", "CreekTouch", "CreekTouch", "TopazCpu", "TopazDisplay", "TopazButtons", "TopazModem", "TopazWifi", "TopazCpu", "TopazRpm", "TopazBacklight", "TopazGpuW", "TopazGpuW", "TopazAudio", "TopazSpeaker")) {
+          foreach ($name in @("CreekOtg", "CreekBattery", "CreekTouch", "CreekTouch", "TopazCpu", "TopazDisplay", "TopazButtons", "TopazModem", "TopazWifi", "TopazCpu", "TopazRpm", "TopazBacklight", "TopazGpuW", "TopazGpuW", "TopazAudio", "TopazSpeaker")) {
             $out = "out\$name"
             New-Item -ItemType Directory -Force $out | Out-Null
             Copy-Item "drivers\$name\ARM64\Release\$name.sys" $out
@@ -114,6 +116,11 @@ jobs:
         with:
           name: CreekTouch-arm64
           path: out/CreekTouch
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CreekBattery-arm64
+          path: out/CreekBattery
 
 
       - uses: actions/upload-artifact@v4
