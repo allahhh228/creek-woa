@@ -115,10 +115,6 @@ jobs:
           name: CreekTouch-arm64
           path: out/CreekTouch
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: CreekTouch-arm64
-          path: out/CreekTouch
 
       - uses: actions/upload-artifact@v4
         with:
@@ -145,10 +141,6 @@ jobs:
           name: TopazWifi-arm64
           path: out/TopazWifi
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: TopazCpu-arm64
-          path: out/TopazCpu
 
       - uses: actions/upload-artifact@v4
         with:
