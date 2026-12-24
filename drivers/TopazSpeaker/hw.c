@@ -256,13 +256,13 @@ static VOID AmpOn(BOOLEAN On)
 
     if (On && !g_AmpInit) {                 /* full playback setup once (each I2C write waits for a bus window) */
         for (i = 0; i < ARRAYSIZE(regs) && NT_SUCCESS(status); i++) {
-            status = TaI2cWrite(0x2b, regs[i][0], regs[i][1]);
+            status = TaI2cWrite(0x2a, regs[i][0], regs[i][1]);
         }
         g_AmpInit = NT_SUCCESS(status);
     } else if (On) {
-        status = TaI2cWrite(0x2b, 5, 1);
+        status = TaI2cWrite(0x2a, 5, 1);
     } else {
-        status = TaI2cWrite(0x2b, 5, 0);
+        status = TaI2cWrite(0x2a, 5, 0);
     }
     LogPrint("amp %s: %08x\r\n", On ? "on" : "off", status);
 }

@@ -1,7 +1,7 @@
 /*
  * Speaker amp detection (P9 step A4), read-only. The topaz dtbo (board-id 0x30022) lists three
  * amps on QUP0 SE1 I2C, chosen at probe time by the stock kernel: fs16xx @0x34, aw87xxx @0x59,
- * sia81xx @0x2b (sound card default "sia81x9", one-wire mode); shared reset GPIO 106.
+ * sia81xx @0x2a (sound card default "sia81x9", one-wire mode); shared reset GPIO 106.
  *
  * TopazBattery owns that GENI SE (configured it, polls it from its thread about once a second)
  * and there is no lock between drivers. So: no SE init here, only register reads/writes of
@@ -188,7 +188,7 @@ VOID AmpProbe(VOID)
   STATIC CONST struct { UINT8 Addr; CONST CHAR8 *Name; UINT8 Reg; UINT8 Len; } probe[] = {
     { 0x34, "fs16xx (FourSemi), id reg 0x03", 0x03, 2 },
     { 0x59, "aw87xxx (Awinic), chip id reg 0x00", 0x00, 1 },
-    { 0x2B, "sia81xx (SI-in), reg 0x00", 0x00, 1 },
+    { 0x2A, "sia81xx (SI-in), reg 0x00", 0x00, 1 },
   };
   UINT32 i, r[ARRAY_SIZE (probe)];
   UINT8 v[ARRAY_SIZE (probe)][4];
