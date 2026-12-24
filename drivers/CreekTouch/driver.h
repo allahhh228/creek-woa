@@ -64,7 +64,7 @@ Hard rules baked into this driver (see spi.c):
 
 /* GCC */
 #define CT_GCC_PHYS             0x01400000ULL
-#define CT_GCC_SIZE             0x20000         /* covers 0x7900C and 0x1F3AC */
+#define CT_GCC_SIZE             0x80000         /* covers 0x7900C and 0x1F3AC */
 
 #define GCC_APCS_CLK_VOTE       0x7900C
 #define GCC_VOTE_M_AHB          (1u << 6)
