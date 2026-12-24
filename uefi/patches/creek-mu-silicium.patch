@@ -1,0 +1,70 @@
+diff --git a/Mu_Basecore b/Mu_Basecore
+--- a/Mu_Basecore
++++ b/Mu_Basecore
+@@ -1 +1 @@
+-Subproject commit bb557081f80f4883ed832e34ab36bdca6ede1e10
++Subproject commit bb557081f80f4883ed832e34ab36bdca6ede1e10-dirty
+diff --git a/Platforms/Xiaomi/tapasPkg/Include/APRIORI.inc b/Platforms/Xiaomi/tapasPkg/Include/APRIORI.inc
+index 17535de8..147d2311 100644
+--- a/Platforms/Xiaomi/tapasPkg/Include/APRIORI.inc
++++ b/Platforms/Xiaomi/tapasPkg/Include/APRIORI.inc
+@@ -60,7 +60,7 @@ APRIORI DXE {
+   INF MdeModulePkg/Universal/BdsDxe/BdsDxe.inf
+ 
+   INF Binaries/tapas/QcomPkg/Drivers/I2CDxe/I2CDxe.inf
+-  INF Binaries/tapas/QcomPkg/Drivers/AdcDxe/AdcDxe.inf
++#   INF Binaries/tapas/QcomPkg/Drivers/AdcDxe/AdcDxe.inf
+   INF Binaries/tapas/QcomPkg/Drivers/UsbPwrCtrlDxe/UsbPwrCtrlDxe.inf
+   INF Binaries/tapas/QcomPkg/Drivers/QcomChargerDxe/QcomChargerDxeLA.inf
+   INF Binaries/tapas/QcomPkg/Drivers/ChargerExDxe/ChargerExDxe.inf
+diff --git a/Platforms/Xiaomi/tapasPkg/Include/DXE.inc b/Platforms/Xiaomi/tapasPkg/Include/DXE.inc
+index ba35b43f..aa0165e2 100644
+--- a/Platforms/Xiaomi/tapasPkg/Include/DXE.inc
++++ b/Platforms/Xiaomi/tapasPkg/Include/DXE.inc
+@@ -66,7 +66,7 @@
+   INF Binaries/tapas/QcomPkg/Drivers/ChargerExDxe/ChargerExDxe.inf
+   INF Binaries/tapas/QcomPkg/Drivers/QcomChargerDxe/QcomChargerDxeLA.inf
+   INF Binaries/tapas/QcomPkg/Drivers/UsbPwrCtrlDxe/UsbPwrCtrlDxe.inf
+-  INF Binaries/tapas/QcomPkg/Drivers/AdcDxe/AdcDxe.inf
++#   INF Binaries/tapas/QcomPkg/Drivers/AdcDxe/AdcDxe.inf
+   INF Binaries/tapas/QcomPkg/Drivers/TsensDxe/TsensDxe.inf
+   INF Binaries/tapas/QcomPkg/Drivers/DDRInfoDxe/DDRInfoDxe.inf
+   INF Binaries/tapas/QcomPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.inf
+diff --git a/Platforms/Xiaomi/tapasPkg/Library/ConfigurationMapLib/ConfigurationMapLib.c b/Platforms/Xiaomi/tapasPkg/Library/ConfigurationMapLib/ConfigurationMapLib.c
+index 65444063..ad910f0d 100644
+--- a/Platforms/Xiaomi/tapasPkg/Library/ConfigurationMapLib/ConfigurationMapLib.c
++++ b/Platforms/Xiaomi/tapasPkg/Library/ConfigurationMapLib/ConfigurationMapLib.c
+@@ -25,7 +25,7 @@ gConfigurationDescriptor[] = {
+   {"UfsSmmuConfigForOtherBootDev", 1},
+   {"SecurityFlag", 0xC4},
+   {"TzAppsRegnAddr", 0x61800000},
+-  {"TzAppsRegnSize", 0x02100000},
++  {"TzAppsRegnSize", 0x04300000},
+   {"TzAppsRegnSizeLowRAM", 0xB00000},
+   {"EnableLogFsSyncInRetail", 0x0},
+   {"ShmBridgememSize", 0xA00000},
+diff --git a/Platforms/Xiaomi/tapasPkg/Library/MemoryMapLib/MemoryMapLib.c b/Platforms/Xiaomi/tapasPkg/Library/MemoryMapLib/MemoryMapLib.c
+index 0a533e46..cfee2d28 100644
+--- a/Platforms/Xiaomi/tapasPkg/Library/MemoryMapLib/MemoryMapLib.c
++++ b/Platforms/Xiaomi/tapasPkg/Library/MemoryMapLib/MemoryMapLib.c
+@@ -8,8 +8,12 @@ gMemoryDescriptor[] = {
+   // DDR Regions
+   {"HYP",                   0x45700000, 0x00600000, AddMem, SYS_MEM, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
+   {"SMEM",                  0x46000000, 0x00200000, AddMem, MEM_RES, WRITE_COMBINEABLE,   Reserv, UNCACHED_UNBUFFERED_XN},
+-  {"PIL Reserved",          0x4AB00000, 0x0A400000, AddMem, MEM_RES, WRITE_COMBINEABLE,   Reserv, UNCACHED_UNBUFFERED_XN},
+-  {"DXE Heap",              0x63900000, 0x04500000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK},
++  // topaz (newer Xiaomi firmware) reserved regions missing in tapas map
++  {"AOP/SecApps",           0x45D00000, 0x00300000, AddMem, MEM_RES, WRITE_COMBINEABLE,   Reserv, UNCACHED_UNBUFFERED_XN},
++  {"CDSP Secure",           0x46200000, 0x01E00000, AddMem, MEM_RES, WRITE_COMBINEABLE,   Reserv, UNCACHED_UNBUFFERED_XN},
++  {"Removed/TZ Apps",       0x60000000, 0x05B00000, AddMem, MEM_RES, WRITE_COMBINEABLE,   Reserv, UNCACHED_UNBUFFERED_XN},
++  {"PIL Reserved",          0x4AB00000, 0x0B800000, AddMem, MEM_RES, WRITE_COMBINEABLE,   Reserv, UNCACHED_UNBUFFERED_XN},
++  {"DXE Heap",              0x65B00000, 0x04500000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv,   WRITE_BACK},
+   {"DBI Dump",              0x56700000, 0x00A00000, NoHob,  MMAP_IO, INITIALIZED, Conv,   UNCACHED_UNBUFFERED_XN},
+   {"Sched Heap",            0x57100000, 0x00400000, AddMem, SYS_MEM, SYS_MEM_CAP, BsData, WRITE_BACK_XN},
+   {"Display Reserved",      0x5C000000, 0x01000000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_THROUGH_XN},
+diff --git a/Silicium-ACPI b/Silicium-ACPI
+--- a/Silicium-ACPI
++++ b/Silicium-ACPI
+@@ -1 +1 @@
+-Subproject commit 9abca7f95eb185cf97cb2d16b4a504324941aa23
++Subproject commit 9abca7f95eb185cf97cb2d16b4a504324941aa23-dirty
