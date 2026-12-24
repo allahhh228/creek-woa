@@ -14,9 +14,9 @@
 | **Подсветка экрана** | `TopazBacklight.sys` | **Работает** | Управление яркостью дисплея через `DSI0` (`0x05E94000`). |
 | **Частоты CPU (Kryo 265)** | `TopazCpu.sys` (`0x0F521000` / `0x0F523000`) | **Работает** | Разблокировка частот: кластер `Silver` до **1900 МГц**, кластер `Gold` до **2803 МГц** (`C:	opaz\cpu.max`). |
 | **Питание SoC и шины** | `TopazRpm.sys` (`0x045F0000` GLINK) | **Работает** | Подтверждено по логам: `IPA 100 MHz`, рельса `CX level 0x1a0`, шина памяти `BIMC 3125 MHz` (`rpm.on` + `rpm.gpu`). |
-| **USB Host / OTG (5V VBUS)** | `CreekOtg.sys` (`SC6601` / `SC660x` / `GPIO 66`) | **В тестировании** | Скомпилирован и подписан. Включает 5V VBUS boost (`SC6601 @ 0x63`, reg `0x3C=0x01`), Type-C TCPC (`0x62`) и D+/D- mux (`GPIO 66=0`). Лог: `C:\CreekOtg.log`. |
-| **Физические кнопки** | `TopazButtons.sys` + `vhf` | **В тестировании** | Требует фильтра `UpperFilters = vhf` в реестре устройства (`Power`, `Vol+`, `Vol-`). |
-| **Тачскрин (Omnivision TD4376)** | `CreekTouch.sys` (`QUP0_SE2` SPI) | **В разработке** | Написан и скомпилирован под SPI `0x04A88000` + `GPIO 86` Reset (`omnivision_hdl_firmware.img`). Требует `UpperFilters = vhf` и отладки по `C:\CreekTouch.log`. |
+| **USB Host / OTG (5V VBUS)** | `CreekOtg.sys` (`SC6601` / `SC660x` / `GPIO 66`) | **Не работает** | Скомпилирован и подписан. Включает 5V VBUS boost (`SC6601 @ 0x63`, reg `0x3C=0x01`), Type-C TCPC (`0x62`) и D+/D- mux (`GPIO 66=0`). Лог: `C:\CreekOtg.log`. |
+| **Физические кнопки** | `TopazButtons.sys` + `vhf` | **Не работает** | Требует фильтра `UpperFilters = vhf` в реестре устройства (`Power`, `Vol+`, `Vol-`). |
+| **Тачскрин (Omnivision TD4376)** | `CreekTouch.sys` (`QUP0_SE2` SPI) | **Не работает** | Написан и скомпилирован под SPI `0x04A88000` + `GPIO 86` Reset (`omnivision_hdl_firmware.img`). Требует `UpperFilters = vhf` и отладки по `C:\CreekTouch.log`. |
 | **3D-графика (Adreno 610v2)** | `TopazGpuW.sys` + Mesa `topazgpu_d3d10.dll` | **Частично** | Адрес `ZAP_REGION` пропатчен под `creek` (**`0x55A15000`**), прошивки `a610_zap.*` и `a630_sqe.fw` проверены. Дисплейный конвейер `disp.c` требует адаптации высоты с `2400` (`topaz`) на `2340` (`creek`). |
 | **Wi-Fi (WCN3990)** | `TopazWifi.sys` (`0x0C800000`) | **Не проверено** | Исходники есть в `drivers/TopazWifi`, требуется перенос прошивок `wlanmdsp.mbn`. |
 | **Звук / Динамик** | `TopazAudio.sys` + `TopazSpeaker.sys` | **Не проверено** | Исходники есть в репозитории, требуется адаптация под ADSP и кодек `creek`. |
