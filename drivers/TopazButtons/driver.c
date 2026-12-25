@@ -208,7 +208,7 @@ static VOID HwDeinit(PDEVICE_CONTEXT Ctx)
 static VOID SendReport(PDEVICE_CONTEXT Ctx, UCHAR Id, UCHAR Bits)
 {
     UCHAR b2[2] = { Id, Bits };
-    UCHAR bk[5] = { 2, 0, 0, (Bits & 1) ? 0x2C : 0, (Bits & 2) ? 0x28 : 0 };
+    UCHAR bk[5] = { 2, 0, 0, (Bits & 1) ? 0x50 : 0, (Bits & 2) ? 0x28 : 0 };
     HID_XFER_PACKET pkt;
     if (Ctx->Vhf == NULL) return;
     pkt.reportBuffer = (Id == 2) ? bk : b2;
